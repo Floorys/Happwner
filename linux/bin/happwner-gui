@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Happwner GUI launcher for Linux
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export HPWNR_BIN="${DIR}/core/target/release/hpwnr"
+exec python3 "${DIR}/gui/app.py" "$@"

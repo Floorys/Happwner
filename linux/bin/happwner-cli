@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Happwner CLI launcher for Linux
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec "${DIR}/core/target/release/hpwnr" "$@"

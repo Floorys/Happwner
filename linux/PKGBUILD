@@ -1,0 +1,37 @@
+# Maintainer: Omegaplex & slavrom21
+pkgname=happwner-git
+pkgver=1.4.0
+pkgrel=1
+pkgdesc="Happ & v2RayTun subscription decryptor, converter, bridge and server JSON downloader (GUI + CLI)"
+arch=('x86_64')
+url="https://github.com/Omegaplexx/Happwner"
+license=('custom')
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita')
+makedepends=('cargo' 'rust')
+provides=('happwner' 'hpwnr')
+conflicts=('happwner' 'hpwnr')
+
+build() {
+    cd "$startdir/core"
+    cargo build --release
+}
+
+package() {
+    install -Dm755 "$startdir/core/target/release/hpwnr" "$pkgdir/usr/bin/hpwnr"
+    ln -sf /usr/bin/hpwnr "$pkgdir/usr/bin/happwner"
+
+    install -Dm755 "$startdir/gui/app.py" "$pkgdir/usr/lib/happwner/app.py"
+    install -Dm644 "$startdir/gui/style.css" "$pkgdir/usr/lib/happwner/style.css"
+
+    install -d "$pkgdir/usr/bin"
+    cat << 'EOF' > "$pkgdir/usr/bin/happwner-gui"
+#!/usr/bin/env bash
+export HPWNR_BIN="/usr/bin/hpwnr"
+exec python3 /usr/lib/happwner/app.py "$@"
+EOF
+    chmod +x "$pkgdir/usr/bin/happwner-gui"
+
+    install -Dm644 "$startdir/happwner.desktop" "$pkgdir/usr/share/applications/happwner.desktop"
+    install -Dm644 "$startdir/assets/happwner.png" "$pkgdir/usr/share/icons/hicolor/192x192/apps/happwner.png"
+    install -Dm644 "$startdir/assets/happwner.png" "$pkgdir/usr/share/pixmaps/happwner.png"
+}

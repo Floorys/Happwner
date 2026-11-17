@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Happwner
+GenericName=Happ & v2RayTun Subscription Manager
+Comment=Decrypt, convert, bridge, and download proxy subscriptions & server JSON
+Exec=happwner-gui %u
+Icon=happwner
+Terminal=false
+Type=Application
+Categories=Network;Utility;Security;
+Keywords=vpn;proxy;happ;v2raytun;xray;singbox;subscription;incy;
+StartupWMClass=com.happwner.desktop
+MimeType=x-scheme-handler/happ;x-scheme-handler/v2raytun;x-scheme-handler/incy;x-scheme-handler/happwner;
