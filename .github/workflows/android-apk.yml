@@ -28,15 +28,19 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install SDK platform and build-tools
+      - name: Install SDK platform
         # ubuntu-latest ships with the Android SDK preinstalled (ANDROID_HOME).
+        # compileSdk uses release(37) with minorApiLevel = 2, i.e. platform "android-37.2".
+        # AGP installs the matching build-tools automatically.
         run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDKMANAGER" ]; then
-            SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' | head -n 1)
-          fi
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' | sort -r | head -n 1)
+          echo "Using $SDKMANAGER"
           yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "platforms;android-37" "build-tools;37.0.0"
+          if ! "$SDKMANAGER" "platforms;android-37.2"; then
+            echo "platforms;android-37.2 failed; available platforms:"
+            "$SDKMANAGER" --list | grep -i 'platforms;' || true
+            exit 1
+          fi
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
