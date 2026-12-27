@@ -1,150 +1,238 @@
 <resources>
-    <string name="title_settings">Настройки</string>
-    <string name="xposed_desc">Универсальное решение для расшифровки и экспорта прокси-подписок в любые приложения</string>
+	<string name="title_settings">Настройки</string>
+	<string name="xposed_desc">Инструмент для расшифровки и экспорта прокси-подписок в любые приложения</string>
 
-    <string name="label_captured_urls">Перехваченные ссылки</string>
-    <string name="label_result">Результат</string>
-    <string name="label_xposed_inactive">Xposed неактивен</string>
-    <string name="label_xposed_active">Xposed</string>
-    <string name="label_lspatch_active">LSPatch</string>
-    <string name="label_hwid_unknown">HWID неизвестен. Введите вручную\nили запустите целевое приложение</string>
-    <string name="label_history_empty">Здесь пока пусто. Импортируйте или обновите подписку в вашем приложении — расшифрованные ссылки появятся тут.</string>
-    <string name="label_result_default">Заполните три поля выше и нажмите на кнопку &lt;b&gt;Профили&lt;/b&gt; — конфигурации вашей подписки появятся здесь, и вы сможете скопировать их в любой прокси-клиент. Кнопка &lt;b&gt;Подписка&lt;/b&gt; позволяет обновлять профили в других приложениях через службу Моста.</string>
-    <string name="label_lspatch_mode">Режим LSPatch</string>
-    <string name="label_intercept_links">Перехватывать ссылки</string>
-    <string name="label_intercept_hwid">Подмена HWID</string>
-    <string name="label_intercept_hwid_desc">Принудительно заменять идентификатор оборудования в целевых приложениях на значение из Happwner</string>
-    <string name="label_hwid_spoof_enable_field">Включите поле HWID</string>
-    <string name="label_hwid_spoof_off">Не подменяется</string>
-    <string name="label_hwid_spoof_current">Текущий: %1$s</string>
+	<string name="label_captured_urls">Перехваченные ссылки</string>
+	<string name="label_result">Результат</string>
+	<string name="label_xposed_status">Состояние: %1$s</string>
+	<string name="label_hwid_unknown">HWID неизвестен. Введите вручную\nили запустите целевое приложение</string>
+	<string name="label_history_empty">Здесь пока пусто. Импортируйте или обновите подписку в вашем приложении — расшифрованные ссылки появятся тут.</string>
+	<string name="label_result_default"><![CDATA[Заполните три поля выше и нажмите на кнопку <b>Профили</b> — конфигурации вашей подписки появятся здесь, и вы сможете скопировать их в любой прокси-клиент. Кнопка <b>Подписка</b> позволяет обновлять профили в других приложениях через службу Моста.]]></string>
+	<string name="label_intercept_hwid">Подменять HWID</string>
+	<string name="label_intercept_hwid_desc">Заменять идентификатор устройства в целевых приложениях значением из Happwner</string>
+	<string name="label_hwid_spoof_enable_field">Включите подмену, нажав на карандаш на главном экране</string>
+	<string name="label_hwid_spoof_current">Текущий: %1$s</string>
 
-    <string name="btn_get_proxy">Профили</string>
-    <string name="btn_get_sub">Подписка</string>
-    <string name="btn_copied">Скопировано</string>
-    <string name="btn_ok">ОК</string>
-    <string name="btn_yes">Да</string>
-    <string name="btn_no">Нет</string>
-    <string name="btn_back">Назад</string>
+	<string name="btn_get_proxy">Профили</string>
+	<string name="btn_get_subscription">Подписка</string>
+	<string name="btn_copied">Скопировано</string>
+	<string name="btn_ok">ОК</string>
+	<string name="btn_yes">Да</string>
+	<string name="btn_no">Нет</string>
+	<string name="btn_launch">Запустить</string>
+	<string name="btn_details">Детали</string>
+	<string name="btn_copy">Скопировать</string>
+	<string name="btn_back">Назад</string>
 
-    <string name="info_url_title">Ссылка на подписку</string>
-    <string name="info_url_msg">Вставьте ссылку на вашу VPN-подписку.
-        &lt;br&gt;&lt;br&gt;
-        Поддерживаются форматы:&lt;br&gt;
-        &#8226;&amp;nbsp;&lt;tt&gt;https://&lt;/tt&gt;&lt;br&gt;
-        &#8226;&amp;nbsp;&lt;tt&gt;http://&lt;/tt&gt;&lt;br&gt;
-        &#8226;&amp;nbsp;&lt;tt&gt;happ://add&lt;/tt&gt;&lt;br&gt;
-        &#8226;&amp;nbsp;&lt;tt&gt;happ://crypt&lt;/tt&gt;&lt;br&gt;
-        &#8226;&amp;nbsp;&lt;tt&gt;v2raytun://crypt&lt;/tt&gt;&lt;br&gt;
-        &#8226;&amp;nbsp;&lt;tt&gt;v2raytun://import&lt;/tt&gt;&lt;br&gt;
-        &#8226;&amp;nbsp;&lt;tt&gt;incy://add&lt;/tt&gt;&lt;br&gt;
-        &#8226;&amp;nbsp;&lt;tt&gt;incy://import&lt;/tt&gt;&lt;br&gt;
-        &#8226;&amp;nbsp;&lt;tt&gt;http://127.0.0.1:8166&lt;/tt&gt; (ссылка Моста Happwner)
-    </string>
-    <string name="info_hwid_msg">У каждого устройства есть свой уникальный HWID — по нему VPN-провайдер определяет, какое устройство подключено к подписке, и может ограничить доступ, если достигнут лимит по количеству подключений. Подменив идентификатор, вы сможете обойти это ограничение, если укажете HWID любого устройства, уже подключённого к подписке.</string>
-    <string name="info_ua_msg">При запросе подписок все VPN-приложения сообщают провайдерам информацию о себе (обычно название и версию). Happwner позволяет запрашивать подписки от имени любого приложения, разрешённого VPN-провайдером.</string>
+	<string name="info_url_title">URL подписки</string>
+	<string name="info_url_msg"><![CDATA[Вставьте ссылку на вашу VPN-подписку.
+		<br><br>
+		Поддерживаются форматы:<br>
+		&#8226;&nbsp;<tt>https://</tt><br>
+		&#8226;&nbsp;<tt>http://</tt><br>
+		&#8226;&nbsp;<tt>happ://crypt</tt><br>
+		&#8226;&nbsp;<tt>happ://add</tt><br>
+		&#8226;&nbsp;<tt>v2raytun://crypt</tt><br>
+		&#8226;&nbsp;<tt>v2raytun://import</tt><br>
+		&#8226;&nbsp;<tt>incy://crypt</tt><br>
+		&#8226;&nbsp;<tt>incy://add</tt><br>
+		&#8226;&nbsp;<tt>incy://import</tt><br>
+		&#8226;&nbsp;<tt>http://127.0.0.1:8166</tt> (ссылка Моста Happwner)
+	]]></string>
+	<string name="info_hwid_title">Идентификатор устройства</string>
+	<string name="info_hwid_msg">Определяет, какое устройство запрашивает подписку. Провайдер ведёт учёт подключённых к подписке устройств по количеству переданных ему значений HWID.</string>
+	<string name="info_ua_title">Запрашивающее приложение</string>
+	<string name="info_ua_msg">Определяет, какое приложение запрашивает подписку. В зависимости от выбора провайдер может возвращать профили в разных форматах.</string>
 
-    <string name="label_language">Язык</string>
-    <string name="label_theme">Тема</string>
-    <string name="label_animations">Анимации</string>
-    <string name="setting_show_duplicates">Показывать все ссылки</string>
-    <string name="setting_show_duplicates_desc">Отображать все дублирующиеся перехваченные ссылки</string>
-    <string name="setting_lspatch_mode">Перехват ссылок</string>
-    <string name="setting_lspatch_mode_desc">Альтернативный способ расшифровки ссылок с помощью Xposed/LSPatch. Может помочь, если встроенный расшифровщик потеряет актуальность</string>
-    <string name="setting_process_json">JSON в URI</string>
-    <string name="setting_process_json_desc">Конвертировать полученные JSON-массивы в диплинки. URI-ссылки менее функциональны по сравнению с JSON, но совместимы практически с любым клиентом</string>
-    <string name="setting_process_b64">Base64 в текст</string>
-    <string name="setting_process_b64_desc">Декодировать Base64-данные, полученные от сервера</string>
-    <string name="setting_process_xray">Xray в sing-box</string>
-    <string name="setting_process_xray_desc">Конвертировать полученные Xray-конфиги в формат sing-box для NekoBox, husi, Hiddify и подобных</string>
-    <string name="setting_header_response_info"><![CDATA[
-При запросе VPN-профилей Happwner будет преобразовывать полученные Base64/JSON-данные в совместимые форматы с другими приложениями.<br/><br/>
-Отключите эти функции, если профили обрабатываются неправильно.
-    ]]></string>
-    <string name="setting_process_xray_info_title">Ограничения конвертации</string>
-    <string name="setting_process_xray_info_text"><![CDATA[
-Некоторые возможности Xray не имеют аналогов в sing-box, поэтому не каждый профиль может быть конвертирован. Неподдерживаемые профили будут пропущены.<br/><br/><br/>
-<b>Транспорты:</b><br/>
-• <tt>xhttp</tt>, <tt>splithttp</tt>, <tt>mekya</tt>, <tt>mkcp</tt>, <tt>meek</tt> — нет аналогов в sing-box;<br/>
-• <tt>tcp</tt>/<tt>raw</tt> с обфускацией — поддерживаются только <tt>none</tt> и <tt>http</tt>;<br/>
-• <tt>quic</tt> с обфускацией или заголовками — sing-box поддерживает только raw QUIC.<br/><br/>
-<b>Протоколы:</b><br/>
-• VLESS с flow <tt>xtls-rprx-direct/splice/origin</tt> — несовместимы с Vision;<br/>
-• VLESS с <tt>encryption ≠ none</tt> (например, post-quantum);<br/>
-• VMess с нестандартным <tt>security</tt> (поддерживаются <tt>auto/none/zero/aes-128-gcm/chacha20-poly1305/aes-128-ctr</tt>);<br/>
-• <tt>security: xtls</tt> — устаревший режим, заменён в актуальном Xray на <tt>tls</tt> + flow <tt>xtls-rprx-vision</tt>;<br/>
-• Shadowsocks с нестандартным методом — поддерживаются <tt>aes-*-gcm</tt>, <tt>(x)chacha20-ietf-poly1305</tt>, <tt>2022-blake3-aes-128/256-gcm</tt>, <tt>2022-blake3-chacha20-poly1305</tt>, <tt>aes-*-ctr/cfb</tt>, <tt>chacha20-ietf</tt>, <tt>xchacha20</tt>, <tt>rc4-md5</tt>, <tt>none</tt>;<br/>
-• Shadowsocks с плагинами кроме <tt>obfs-local</tt> и <tt>v2ray-plugin</tt>.<br/><br/>
-<b>Маршрутизация:</b><br/>
-• <tt>Mux.Cool</tt> — несовместим с sing-mux;<br/>
-• <tt>source_geoip</tt> — sing-box не сопоставляет geo по исходному IP;<br/>
-• <tt>balancer.fallbackTag</tt> — urltest повторяет попытки вместо переключения;<br/>
-• <tt>balancer.strategy: leastLoad</tt> — заменяется на urltest (≈ leastPing).<br/><br/>
-<b>DNS:</b><br/>
-• <tt>expectIPs/unexpectedIPs</tt> — DNS-правила работают с запросом, а не ответом.<br/><br/>
-<b>Правила маршрутизации:</b><br/>
-Правила <tt>geosite:</tt> и <tt>geoip:</tt> ядра Xray преобразуются в rule-set\'ы sing-box для совместимости с приложением sing-box for Android и CLI-версией ядра. Эти клиенты автоматически скачают нужные списки доменов и IP из репозиториев SagerNet.<br/><br/>
-<u>Обратите внимание</u>, что другие sing-box-клиенты (Hiddify, husi, NekoBox, Karing и прочие) обычно игнорируют маршрутизацию (rule-set) из добавленных профилей и используют правила, настроенные пользователем через UI.
-    ]]></string>
-    <string name="setting_process_manual">При запросе профилей</string>
-    <string name="setting_process_server">При использовании Моста</string>
-    <string name="setting_hook_unlock">Разблокировать профили</string>
-    <string name="setting_hook_unlock_desc">Разблокировать функции экспорта и редактирования профилей зашифрованных подписок</string>
-    <string name="setting_header_appearance">Внешний вид</string>
-    <string name="setting_header_response">Обработка профилей</string>
-    <string name="setting_bridge_header">Мост подписок</string>
-    <string name="setting_enable_bridge">Мост</string>
-    <string name="setting_enable_bridge_desc">Запустить локальный HTTP-прокси-сервер для обновления подписок в других приложениях</string>
-    <string name="setting_battery_opt">Оптимизация батареи</string>
-    <string name="setting_battery_opt_desc">Игнорировать ограничения энергопотребления. Рекомендуется для стабильной работы сервера, необходимо для Watchdog</string>
-    <string name="setting_battery_opt_unrestricted">Ограничение снято</string>
-    <string name="setting_watchdog_desc">Принудительное пробуждение процесса сервера каждые 10 секунд через системные таймеры. Вспомогательная служба</string>
+	<string name="label_language">Язык</string>
+	<string name="label_theme">Тема</string>
+	<string name="label_animations">Анимации</string>
+	<string name="setting_lspatch_mode">Перехватывать ссылки</string>
+	<string name="setting_lspatch_mode_desc">Перехватывать исходящие ссылки из целевых приложений</string>
 
-    <string name="notif_action_hide">Скрыть</string>
-    <string name="notif_action_disconnect">Отключить</string>
-    <string name="notif_channel_name">Мост подписок</string>
-    <string name="notif_channel_desc">Канал локального HTTP-сервера</string>
-    <string name="notif_title">Мост подписок</string>
-    <string name="tile_bridge_label">Мост</string>
-    <string name="notif_content">Позволяет обновлять подписки в других приложениях</string>
+	<string name="setting_process_scope_manual">Профили</string>
+	<string name="setting_process_scope_manual_desc">Конвертация Xray-подписок при запросе из Happwner</string>
+	<string name="setting_process_scope_server">Подписка</string>
+	<string name="setting_process_scope_server_desc">Конвертация Xray-подписок при запросе из других приложений через Мост</string>
 
-    <string name="msg_clipboard_empty">Буфер обмена пуст</string>
-    <string name="msg_enter_url">Введите URL</string>
-    <string name="msg_loading">Загрузка…</string>
-    <string name="msg_text_truncated">\n\n…текст обрезан для экономии ресурсов\n</string>
-    <string name="msg_show_full">Показать полностью</string>
-    <string name="msg_please_wait">Подождите…</string>
-    <string name="msg_decrypted">Расшифровано</string>
-    <string name="msg_bridge_service_enable">Эта функция позволяет обновлять подписки в любых прокси-клиентах через службу Happwner. По нажатии «ОК» Happwner запросит разрешение на показ уведомлений, запустит службу и скопирует ссылку в буфер обмена — импортируйте её в ваше приложение.&lt;br&gt;&lt;br&gt;&lt;b&gt;Важно:&lt;/b&gt; включите «Обход LAN» или добавьте правило &lt;tt&gt;geoip:private&lt;/tt&gt; в &lt;tt&gt;direct&lt;/tt&gt;, иначе обновление не будет работать при активном соединении в вашем прокси-клиенте.</string>
-    <string name="msg_bridge_service_info">Эта функция позволяет обновлять подписки в любых прокси-клиентах через службу Happwner.&lt;br&gt;&lt;br&gt;&lt;b&gt;Важно:&lt;/b&gt; включите «Обход LAN» или добавьте правило &lt;tt&gt;geoip:private&lt;/tt&gt; в &lt;tt&gt;direct&lt;/tt&gt;, иначе обновление не будет работать при активном соединении в вашем прокси-клиенте.</string>
+	<string name="setting_process_decode_b64">Кодировать в Base64</string>
+	<string name="setting_process_mode_off">Без конвертации</string>
+	<string name="setting_process_mode_singbox">Xray в sing-box</string>
+	<string name="setting_process_mode_mihomo">Xray в Mihomo</string>
+	<string name="setting_process_mode_uri">Xray в URI</string>
+	<string name="setting_process_uri_options_title">Настройки конвертации в URI</string>
 
-    <string name="error_unsupported_happ_link">Расшифруйте ссылку (требуется Xposed/LSPatch)</string>
-    <string name="error_decrypt_first">Расшифруйте ссылку</string>
-    <string name="error_convert_first">Преобразуйте ссылку</string>
-    <string name="import_confirm_title">Вставить эту ссылку?</string>
-    <string name="import_confirm_msg">%1$s</string>
-    <string name="error_invalid_format">Неподдерживаемый формат</string>
-    <string name="error_invalid_link">Введите корректную ссылку</string>
-    <string name="msg_decrypted_success">Успешно расшифровано</string>
-    <string name="title_decryption_error">Ошибка расшифровки</string>
-    <string name="error_url_not_found">Не удалось расшифровать ссылку</string>
-    <string name="label_exit_code">Код выхода</string>
-    <string name="msg_error">Ошибка</string>
+	<string name="setting_drop_incompatible_header">Отбрасывать профили, несовместимые с:</string>
+	<string name="setting_drop_incompatible_singbox">sing-box</string>
+	<string name="setting_drop_incompatible_mihomo">Mihomo</string>
 
-    <string name="about_app">О приложении</string>
-    <string name="about_app_text">
-        Бесплатный и открытый инструмент для экспорта прокси-подписок в любые приложения.
-        &lt;br&gt;&lt;br&gt;
-        &lt;b&gt;Состояние:&lt;/b&gt; %2$s
-        &lt;br&gt;&lt;br&gt;
-        &lt;b&gt;Версия:&lt;/b&gt; %1$s&lt;br&gt;
-        &lt;b&gt;Разработчики:&lt;/b&gt; Omegaplex, slavrom21&lt;br&gt;
-        &lt;b&gt;Репозиторий:&lt;/b&gt; &lt;a href=\"https://github.com/Omegaplexx/Happwner\"&gt;GitHub&lt;/a&gt;
-    </string>
+	<string name="setting_header_response_info">Параметры преобразования подписок в совместимые форматы с другими приложениями. Конвертация настраивается отдельно для кнопок «Профили» и «Подписка»</string>
+	<string name="setting_hook_unlock">Разблокировать профили</string>
+	<string name="setting_hook_unlock_desc">Разблокировать экспорт и изменение профилей зашифрованных подписок внутри интерфейса Happ и v2RayTun</string>
+	<string name="setting_header_appearance">Внешний вид</string>
 
-    <string name="toast_decrypt_failed">Ошибка расшифровки (%1$s): %2$s</string>
+	<string name="setting_header_decryption">Дополнения</string>
+	<string name="setting_header_decryption_info"><![CDATA[Альтернативные методы получения настоящих ссылок на подписки, если встроенного функционала оказалось недостаточно.<br><br>Эти способы требуют дополнительных действий с вашей стороны и не гарантируют положительный результат.]]></string>
 
-    <string name="setting_monet_accent">Monet</string>
-    <string name="setting_monet_accent_desc">Динамический цвет на основе обоев главного экрана</string>
+	<string name="setting_xposed_card_desc">Альтернативный способ дешифровки ссылок</string>
+	<string name="setting_happanion_card_desc">Приложение-компаньон для перехвата интент-ссылок</string>
 
-    <string name="ua_select_title">Выбор User-Agent</string>
+	<string name="btn_install">Установить</string>
+	<string name="btn_uninstall">Удалить</string>
+	<string name="btn_patcher">Патчер</string>
+	<string name="dialog_title_lsportable">LSPortable</string>
+	<string name="btn_patcher_start">Патчить</string>
+	<string name="hint_patcher_target">Приложение</string>
+	<string name="hint_companion_package">Установить вместо</string>
+	<string name="status_companion_downloading">Скачивание Happanion: %1$s МБ</string>
+	<string name="status_companion_downloading_progress">Скачивание Happanion: %1$s / %2$s МБ (%3$d%%)</string>
+	<string name="label_patcher_package">Пакет: %1$s</string>
+	<string name="label_patcher_version_name">Версия: %1$s</string>
+	<string name="label_patcher_sig_bypass">Обход проверки подписи</string>
+	<string name="label_patcher_installed">Установленное…</string>
+	<string name="dialog_title_installed_apps">Установленные приложения</string>
+	<string name="hint_installed_search">Поиск</string>
+	<string name="msg_installed_apps_loading">Загрузка…</string>
+	<string name="msg_installed_apps_empty">Ничего не найдено</string>
+	<string name="label_sig_bypass_0">0 — отключён</string>
+	<string name="dialog_title_patching">Патчинг</string>
+	<string name="dialog_title_installing">Установка</string>
+	<string name="status_companion_manifest">Правка манифеста…</string>
+	<string name="dialog_title_error">Ошибка</string>
+	<string name="msg_patch_confirm"><![CDATA[
+<a href="https://github.com/Omegaplexx/LSPortable">LSPortable</a> позволяет встраивать Xposed-модули в приложения без необходимости получать root или устанавливать LSPatch.<br><br>Happwner скачает LSPortable, пропатчит выбранное приложение и отобразит диалог установки. Если оригинальное приложение уже установлено, вам будет сначала предложено удалить его.<br><br>Работоспособность Xposed-перехватов или самого приложения после патча не гарантируется.]]></string>
+	<string name="msg_patch_download_failed">Не удалось скачать %1$s, проверьте подключение</string>
+	<string name="dialog_title_patch_installed">Приложение установлено</string>
+	<string name="msg_patch_install_failed">Не удалось установить: %1$s</string>
+	<string name="status_patch_downloading">Скачивание %1$s…</string>
+	<string name="status_patch_downloading_progress">Скачивание %1$s: %2$s / %3$s МБ (%4$d%%)</string>
+	<string name="status_patch_patching">Встраивание перехватов…</string>
+	<string name="setting_xposed_not_found"><![CDATA[
+Фреймворк не найден. Установите его или пропатчите нужное приложение. <a href="https://github.com/Omegaplexx/Happwner/blob/HEAD/README_RU.md#xposed">Подробнее</a>
+]]></string>
+	<string name="setting_process_limits"><![CDATA[
+Не каждый профиль может быть конвертирован. <a href="https://github.com/Omegaplexx/Happwner/blob/HEAD/conversion_limitations_ru.md">Подробнее</a>
+]]></string>
+	<string name="setting_xposed_not_found_features"><![CDATA[
+Возможности Happwner внутри целевых/пропатченных приложений:<br/><br/>
+• Перехват настоящих ссылок при импорте зашифрованных;<br/>
+• Перехват и подмена HWID;<br/>
+• Доступ к настройкам профилей зашифрованных подписок (только Happ и v2RayTun);<br/>
+• Быстрое открытие Happwner тремя одновременными касаниями.
+]]></string>
+
+	<string name="setting_header_response">Обработка профилей</string>
+	<string name="setting_bridge_header">Мост подписок</string>
+	<string name="setting_bridge_address">Работает: %1$s</string>
+	<string name="setting_bridge_no_network">Работает: %1$s\nНет локальной сети</string>
+	<string name="setting_bridge_lan">Локальная сеть</string>
+	<string name="setting_bridge_lan_desc">Принимать запросы на обновление подписок от других устройств в той же сети</string>
+	<string name="setting_enable_bridge">Мост</string>
+	<string name="setting_enable_bridge_desc">Локальная HTTP-служба для обновления подписок в других приложениях</string>
+	<string name="setting_watchdog_desc">Пробуждать службу каждые 10 секунд для стабильной работы в фоне. Обычно не требуется</string>
+
+	<string name="setting_header_other">Другое</string>
+	<string name="setting_advanced">Продвинутый режим</string>
+	<string name="setting_advanced_desc">Поддержка Идентичностей и тонкая настройка запроса подписок</string>
+
+	<string name="notif_action_hide">Скрыть</string>
+	<string name="notif_action_disconnect">Отключить</string>
+	<string name="notif_channel_name">Мост подписок</string>
+	<string name="notif_channel_desc">Канал локального HTTP-сервера</string>
+	<string name="notif_title">Мост подписок</string>
+	<string name="tile_bridge_label">Мост</string>
+	<string name="bridge_start_refused_background">Мост не запустился: система не разрешает запуск из фона. Откройте Happwner и включите Мост снова.</string>
+	<string name="bridge_start_refused_permission">Мост не запустился: не хватает нужного разрешения. Проверьте разрешения приложения и попробуйте снова.</string>
+	<string name="bridge_start_refused_other">Мост не запустился (%1$s). Попробуйте снова; если повторяется — перезагрузите телефон.</string>
+	<string name="bridge_port_in_use">Мост не запустился: порт %1$d уже занят другим приложением. Закройте его и включите Мост снова.</string>
+	<string name="bridge_recovery_refused">Мост не запустился: система не разрешает запуск из фона. Откройте Happwner — Мост включится сам.</string>
+	<string name="error_copy_failed">Ссылка не скопирована: система запретила приложению запись в буфер обмена.</string>
+	<string name="toast_lan_link_no_network">Нет локальной сети: ссылка сработает только на этом устройстве</string>
+	<string name="toast_lan_permission_denied">Нет разрешения на локальную сеть</string>
+	<string name="error_copy_result_failed">Не удалось скопировать результат. Сохраните его в файл.</string>
+	<string name="notif_content">Позволяет обновлять подписки в других приложениях</string>
+
+	<string name="msg_clipboard_empty">Буфер обмена пуст</string>
+	<string name="msg_enter_url">Введите URL</string>
+	<string name="msg_loading">Загрузка…</string>
+	<string name="msg_text_truncated">\n…текст обрезан для экономии ресурсов\n</string>
+	<string name="msg_show_full">Показать полностью</string>
+	<string name="msg_please_wait">Подождите…</string>
+	<string name="msg_decrypted">Расшифровано</string>
+	<string name="msg_used_ua">Использован User-Agent: %1$s</string>
+	<string name="msg_bridge_service_enable"><![CDATA[Эта функция позволяет обновлять ваши подписки в любых прокси-клиентах (Hiddify, husi, v2rayNG и многих других).<br><br>По нажатии «ОК» Happwner запросит разрешение на показ уведомлений и работу в фоне, запустит службу-мост и скопирует ссылку в буфер обмена — импортируйте её в ваше приложение.<br><br><b>Важно:</b> включите в вашем прокси-клиенте «Обход LAN» или добавьте правило <tt>geoip:private</tt> в <tt>direct</tt>, иначе обновление подписки не будет работать при активном VPN.]]></string>
+	<string name="msg_bridge_service_info"><![CDATA[Эта функция позволяет обновлять ваши подписки в любых прокси-клиентах (Hiddify, husi, v2rayNG и многих других).<br><br>Нажмите «Подписка» на главном экране, добавьте скопированную ссылку в ваше приложение и обновляйте подписку там же.<br><br><b>Важно:</b> включите в вашем прокси-клиенте «Обход LAN» или добавьте правило <tt>geoip:private</tt> в <tt>direct</tt>, иначе обновление подписки не будет работать при активном VPN.]]></string>
+
+	<string name="error_decrypt_first">Расшифруйте ссылку</string>
+	<string name="error_bridge_address">Это адрес самого Моста, а не подписка</string>
+	<string name="error_convert_first">Преобразуйте ссылку</string>
+	<string name="import_confirm_title">Вставить ссылку?</string>
+	<string name="import_confirm_msg">%1$s</string>
+	<string name="error_invalid_format">Неподдерживаемый формат</string>
+	<string name="error_invalid_link">Введите корректную ссылку</string>
+	<string name="title_decryption_error">Ошибка расшифровки</string>
+	<string name="error_url_not_found">Не удалось расшифровать ссылку</string>
+	<string name="error_save_failed">Не удалось сохранить файл</string>
+
+	<string name="about_app">О приложении</string>
+	<string name="about_app_text"><![CDATA[
+		Бесплатный и открытый инструмент для экспорта прокси-подписок в любые приложения.
+		<br><br>
+		<b>Версия:</b> %1$s<br>
+		<b>Разработчики:</b> Omegaplex, slavrom21<br>
+		<b>Репозиторий:</b> <a href=\"https://github.com/Omegaplexx/Happwner\">GitHub</a>
+	]]></string>
+
+	<string name="toast_decrypt_failed">Ошибка расшифровки (%1$s): %2$s</string>
+	<string name="msg_companion_info"><![CDATA[Некоторые VPN-провайдеры передают подписку из браузера/бота напрямую в навязываемое приложение, не позволяя открыть настоящую ссылку в Happwner.<br><br><a href="https://github.com/Omegaplexx/Happanion">Happanion</a> устанавливается вместо навязываемого приложения, принимает ссылку и передаёт её в Happwner. Если заменяемое приложение уже установлено, вам будет сначала предложено удалить его.]]></string>
+
+	<string name="setting_monet_accent">Monet</string>
+	<string name="setting_monet_accent_desc">Динамический цвет на основе обоев рабочего стола</string>
+
+	<string name="ua_select_title">Выбор User-Agent</string>
+	<string name="hint_model">Модель</string>
+	<string name="hint_os">Система</string>
+	<string name="hint_os_version">Версия</string>
+	<string name="option_not_set">Не задано</string>
+	<string name="option_enter">Ввести</string>
+	<string name="identity_none">Идентичность не задана</string>
+	<string name="identities_title">Идентичности</string>
+	<string name="identities_empty">Здесь пока ничего нет. Нажмите «+», чтобы сохранить текущие значения</string>
+	<string name="identities_hint">Удерживайте элемент для входа в режим редактирования</string>
+	<string name="hint_identity_name">Название</string>
+	<string name="identity_default_name">Идентичность</string>
+	<string name="device_presets_title">Выбор устройства</string>
+	<string name="hint_header_name">Название заголовка</string>
+	<string name="label_header_add">Добавить заголовок</string>
+	<string name="cd_header_confirm">Добавить</string>
+	<string name="cd_header_cancel">Отмена</string>
+	<string name="cd_header_delete">Удалить заголовок</string>
+	<string name="error_header_reserved">Этот заголовок приложение задаёт само</string>
+	<string name="error_header_exists">Такой заголовок уже добавлен</string>
+	<string name="advanced_import_title">Продвинутый режим</string>
+	<string name="advanced_import_msg">Эта ссылка содержит дополнительные параметры запроса подписки. Перейти в продвинутый режим?</string>
+	<string name="ua_prefer_subscription">User-Agent из подписки</string>
+	<string name="ua_prefer_subscription_info_title">User-Agent VPN-провайдера</string>
+	<string name="ua_prefer_subscription_info_msg"><![CDATA[Некоторые провайдеры отправляют вместе с подпиской ещё и User-Agent, необходимый для получения полного списка серверов. Happwner автоматически повторяет запрос подписки, используя ожидаемый провайдером User-Agent.<br><br>Не рекомендуется отключать эту функцию.]]></string>
+
+	<string name="cd_clear_history">Очистить историю</string>
+	<string name="cd_paste_link">Вставить ссылку</string>
+	<string name="cd_decrypt_link">Расшифровать ссылку</string>
+	<string name="cd_unwrap_link">Извлечь ссылку</string>
+	<string name="cd_fill_from_bridge">Заполнить поля из ссылки Моста</string>
+	<string name="cd_info_url">Справка: URL подписки</string>
+	<string name="cd_info_hwid">Справка: Hardware ID</string>
+	<string name="cd_info_ua">Справка: User-Agent</string>
+	<string name="cd_edit_hwid">Изменить Hardware ID</string>
+	<string name="cd_generate_hwid">Сгенерировать Hardware ID</string>
+	<string name="cd_device_presets">Предустановки устройств</string>
+	<string name="cd_identity_save">Сохранить Идентичность</string>
+	<string name="cd_identities">Идентичности</string>
+	<string name="cd_identity_add">Сохранить текущие значения как Идентичность</string>
+	<string name="cd_identity_delete">Удалить выбранные Идентичности</string>
+	<string name="cd_identity_rename">Переименовать</string>
+	<string name="cd_identity_move">Переместить</string>
+	<string name="cd_clear_result">Очистить результат</string>
+	<string name="cd_save_result">Сохранить результат</string>
+	<string name="cd_copy_result">Скопировать результат</string>
 </resources>
