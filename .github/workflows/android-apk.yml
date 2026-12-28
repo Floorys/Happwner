@@ -55,7 +55,11 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "No signing secrets set; building unsigned release APK."
+            if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+              echo "::error title=Signing secrets missing::Release tags need ANDROID_KEYSTORE_BASE64 (and related secrets). An unsigned APK cannot be installed on Android."
+              exit 1
+            fi
+            echo "::warning::No signing secrets set; this APK is UNSIGNED and will not install on devices."
             exit 0
           fi
           KEYSTORE_PATH="$RUNNER_TEMP/release.keystore"
